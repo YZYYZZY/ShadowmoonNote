@@ -275,7 +275,16 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="topbar" data-tauri-drag-region>
+      <header className="topbar" data-tauri-drag-region
+        onMouseDown={(e) => {
+          if (e.button !== 0) return;
+          const el = e.target as HTMLElement;
+          if (el.closest("button, input, a, select, .pref-group")) return;
+          void import("@tauri-apps/api/core")
+            .then(({ invoke }) => invoke("win_start_drag"))
+            .catch(() => {});
+        }}
+        >
         <span className="brand">Shadowmoon <b>Note</b></span>
         <span className="spacer" data-tauri-drag-region />
         <button className="btn primary" onClick={() => void create()}>{t("新建")}</button>
